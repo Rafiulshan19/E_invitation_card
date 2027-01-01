@@ -938,6 +938,11 @@
       }
     }
 
+    /* Mobile-only scroll-down arrow cue (hidden everywhere >= 640px) */
+    .mobile-scroll-cue {
+      display: none;
+    }
+
     /* Mobile-only full-viewport slide paging: exactly ONE centered section per viewport with zero peeking */
     @media (max-width: 639px) {
       main {
@@ -946,6 +951,7 @@
         max-width: 100% !important;
       }
       .mobile-slide {
+        position: relative;
         min-height: 100vh;
         min-height: 100dvh;
         width: 100%;
@@ -958,9 +964,73 @@
         scroll-snap-align: center;
         scroll-snap-stop: always;
       }
+      .mobile-slide.has-scroll-cue {
+        padding-top: 0.75rem;
+        padding-bottom: 3.75rem;
+      }
       .mobile-slide > .luxury-card {
         width: 100%;
         margin: 0 auto;
+      }
+      .mobile-scroll-cue {
+        position: absolute;
+        left: 50%;
+        bottom: max(14px, env(safe-area-inset-bottom, 14px));
+        transform: translateX(-50%) translateY(6px);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 9999px;
+        border: 1px solid rgba(197, 160, 89, 0.78);
+        background: linear-gradient(180deg, rgba(255, 252, 246, 0.94) 0%, rgba(242, 234, 219, 0.9) 100%);
+        color: #8D6924;
+        box-shadow:
+          0 6px 16px rgba(118, 86, 26, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+        z-index: 25;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s ease 0.4s, transform 0.45s ease 0.4s, background-color 0.25s ease;
+      }
+      .mobile-scroll-cue::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 9999px;
+        border: 1px solid rgba(197, 160, 89, 0.48);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .mobile-slide > .luxury-card.is-visible + .mobile-scroll-cue {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+        pointer-events: auto;
+        animation: mobileScrollCueBob 2.1s ease-in-out 0.85s infinite;
+      }
+      .mobile-slide > .luxury-card:not(.is-visible) + .mobile-scroll-cue {
+        transition-delay: 0s;
+        transition-duration: 0.2s;
+      }
+      .mobile-slide > .luxury-card.is-visible + .mobile-scroll-cue::after {
+        animation: mobileScrollCuePulse 2.1s ease-out 0.85s infinite;
+      }
+      .mobile-scroll-cue:focus-visible {
+        outline: 2px solid #9E7B3B;
+        outline-offset: 3px;
+      }
+      .mobile-scroll-cue:active {
+        filter: brightness(0.96);
+      }
+      @keyframes mobileScrollCueBob {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(6px); }
+      }
+      @keyframes mobileScrollCuePulse {
+        0% { transform: scale(0.95); opacity: 0.65; }
+        100% { transform: scale(1.36); opacity: 0; }
       }
       /* Avoid cluttered/overlapping nested borders on mobile Hero card while preserving desktop arches */
       .hero-card > .border-draw-svg {
@@ -1027,6 +1097,15 @@
         transform: none !important;
         pointer-events: auto !important;
         transition: none !important;
+      }
+      .mobile-scroll-cue,
+      .mobile-slide > .luxury-card.is-visible + .mobile-scroll-cue,
+      .mobile-slide > .luxury-card.is-visible + .mobile-scroll-cue::after {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: translateX(-50%) translateY(0) !important;
+        pointer-events: auto !important;
       }
     }
 
@@ -2252,6 +2331,26 @@
       const allSlides = Array.from(document.querySelectorAll('.mobile-slide'));
       const revealTargets = document.querySelectorAll('.reveal-on-scroll:not(.hero-card)');
       let activeObserver = null;
+
+      // Mobile-only animated scroll-down arrow button beneath each slide that has a next section
+      allSlides.forEach((slide, idx) => {
+        const nextSlide = allSlides[idx + 1];
+        if (!nextSlide) return;
+        slide.classList.add('has-scroll-cue');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mobile-scroll-cue';
+        btn.setAttribute('aria-label', 'Scroll to next section');
+        btn.setAttribute('title', 'Scroll to next section');
+        btn.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg>';
+        btn.addEventListener('click', () => {
+          nextSlide.scrollIntoView({
+            behavior: reducedMotionMQ.matches ? 'auto' : 'smooth',
+            block: 'center'
+          });
+        });
+        slide.appendChild(btn);
+      });
 
       function setupRevealObserver() {
         if (activeObserver) {
