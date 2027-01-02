@@ -1036,9 +1036,21 @@
       .hero-card > .border-draw-svg {
         display: none;
       }
-      /* Keep tall cards comfortably inside a single phone viewport (even 667px-tall phones) */
+      /* Keep tall cards comfortably inside a single phone viewport (even 640-667px-tall phones) */
+      .save-date-card.floral-card .luxury-card-inner {
+        padding: 1.4rem 1rem 1.25rem;
+      }
+      .save-date-card .section-script-title {
+        padding: 0.08em 0.14em 0.06em;
+        margin-bottom: 0.15rem;
+      }
       .venue-card.floral-card .luxury-card-inner {
         padding: 1.95rem 1.1rem 1.85rem;
+      }
+      /* Give narrow mobile contact rows extra horizontal room so "Md. Ashraful Alam" stays single-line at 360px */
+      #contactSection .luxury-card-inner {
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
       }
       .venue-card .venue-arch-map {
         max-width: 270px;
@@ -1077,9 +1089,11 @@
       }
     }
     @media (max-width: 639px) and (max-height: 700px) {
-      .hero-card.floral-card .luxury-card-inner,
-      .save-date-card.floral-card .luxury-card-inner {
+      .hero-card.floral-card .luxury-card-inner {
         padding: 1.65rem 1rem 1.5rem;
+      }
+      .save-date-card.floral-card .luxury-card-inner {
+        padding: 1.15rem 1rem 1.1rem;
       }
       .venue-card.floral-card .luxury-card-inner {
         padding: 1.75rem 1rem 1.6rem;
@@ -1237,6 +1251,12 @@
       color: #9E7B3B;
       transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
       flex-shrink: 0;
+    }
+    @media (max-width: 400px) {
+      .contact-icon-btn {
+        width: 36px;
+        height: 36px;
+      }
     }
     .contact-icon-btn:hover,
     .contact-icon-btn:focus-visible {
@@ -1479,7 +1499,7 @@
       <div class="luxury-card-inner rounded-sm">
         <!-- Unified double gold frame SVG injected & auto-sized by JS -->
 
-        <p class="font-cinzel text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#574C40]">
+        <p class="hidden sm:block font-cinzel text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#574C40]">
           The Celebration
         </p>
         <h3 class="font-script section-script-title text-gold-metallic">
@@ -1489,26 +1509,26 @@
         <p class="font-cinzel text-base sm:text-lg font-semibold tracking-[0.12em] uppercase text-[#1C1917] leading-snug">
           Sunday, 31st January 2027
         </p>
-        <p class="font-serif-body italic text-[20px] text-[#574C40] mt-0.5 mb-3 sm:mb-3.5 leading-snug">
+        <p class="font-serif-body italic text-[20px] text-[#574C40] mt-0.5 mb-2.5 sm:mb-3.5 leading-snug">
           At <strong class="font-bold">6:00 PM</strong> Onwards
         </p>
 
         <!-- Styled January 2027 Calendar (Wider + Centered Lining Numerals) -->
-        <div class="w-full max-w-sm sm:max-w-lg mx-auto rounded-sm border border-[#C5A059]/70 bg-[#FAF6F0]/88 px-3.5 py-2.5 sm:px-7 sm:py-3.5 mb-3.5 sm:mb-4 shadow-[inset_0_0_20px_rgba(212,175,55,0.06)]">
-          <div class="flex items-center justify-center gap-3 pb-1.5 mb-2 border-b border-[#C5A059]/40">
+        <div class="w-full max-w-sm sm:max-w-lg mx-auto rounded-sm border border-[#C5A059]/70 bg-[#FAF6F0]/88 px-3 py-2 sm:px-7 sm:py-3.5 mb-2.5 sm:mb-4 shadow-[inset_0_0_20px_rgba(212,175,55,0.06)]">
+          <div class="flex items-center justify-center gap-3 pb-1 mb-1.5 sm:pb-1.5 sm:mb-2 border-b border-[#C5A059]/40">
             <span class="w-8 h-px bg-[#C5A059]/60"></span>
             <p class="font-cinzel text-xs sm:text-sm font-semibold tracking-[0.26em] uppercase text-[#1C1917]">
               January 2027
             </p>
             <span class="w-8 h-px bg-[#C5A059]/60"></span>
           </div>
-          <div id="calendarGrid" class="grid grid-cols-7 gap-y-1 text-center font-serif-body text-sm sm:text-base text-[#1C1917]" aria-label="January 2027 calendar highlighting Sunday the 31st">
+          <div id="calendarGrid" class="grid grid-cols-7 gap-y-0.5 sm:gap-y-1 text-center font-serif-body text-sm sm:text-base text-[#1C1917]" aria-label="January 2027 calendar highlighting Sunday the 31st">
             <!-- Populated cleanly via JS -->
           </div>
         </div>
 
-        <!-- Live Countdown Timer (Slimmer boxes with generous space below) -->
-        <div class="w-full mb-5 sm:mb-7" aria-live="polite">
+        <!-- Live Countdown Timer (Slimmer boxes with generous space below on desktop, compact on mobile) -->
+        <div class="w-full mb-1 sm:mb-7" aria-live="polite">
           <p class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#9E7B3B] mb-2">
             Counting Down To The Evening
           </p>
@@ -1658,9 +1678,9 @@
 
         <div class="luxury-subcard max-w-lg mx-auto rounded-sm divide-y divide-[#C5A059]/35 text-left">
           <!-- Contact 1 -->
-          <div class="p-5 sm:p-6 flex items-center justify-between gap-3">
+          <div class="px-3.5 py-5 sm:p-6 flex items-center justify-between gap-2 sm:gap-3">
             <div class="min-w-0">
-              <p class="font-serif-body text-xl sm:text-2xl font-medium text-[#1C1917] leading-snug">
+              <p class="font-serif-body text-xl sm:text-2xl font-medium text-[#1C1917] leading-snug whitespace-nowrap">
                 Rafiul Shan
               </p>
               <a
@@ -1670,7 +1690,7 @@
                 01624347995
               </a>
             </div>
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
               <a
                 href="tel:+8801624347995"
                 class="contact-icon-btn"
@@ -1697,9 +1717,9 @@
           </div>
 
           <!-- Contact 2 -->
-          <div class="p-5 sm:p-6 flex items-center justify-between gap-3">
+          <div class="px-3.5 py-5 sm:p-6 flex items-center justify-between gap-2 sm:gap-3">
             <div class="min-w-0">
-              <p class="font-serif-body text-[1.2rem] sm:text-2xl font-medium text-[#1C1917] leading-snug">
+              <p class="font-serif-body text-[1.2rem] sm:text-2xl font-medium text-[#1C1917] leading-snug whitespace-nowrap">
                 Md. Ashraful Alam
               </p>
               <a
@@ -1709,7 +1729,7 @@
                 01715171082
               </a>
             </div>
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
               <a
                 href="tel:+8801715171082"
                 class="contact-icon-btn"
@@ -2428,7 +2448,7 @@
 
       for (let day = 1; day <= 31; day++) {
         const cell = document.createElement('div');
-        cell.className = 'flex items-center justify-center h-8 sm:h-8';
+        cell.className = 'flex items-center justify-center h-7 sm:h-8';
         const span = document.createElement('span');
         span.textContent = String(day);
 
@@ -2436,7 +2456,7 @@
           const bloomHost = document.createElement('span');
           bloomHost.className = 'date-bloom-host';
 
-          span.className = 'calendar-ring-active inline-flex items-center justify-center w-8 h-8 rounded-full text-sm sm:text-base';
+          span.className = 'calendar-ring-active inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full text-sm sm:text-base';
           span.setAttribute('aria-label', 'Sunday, January 31, 2027 — Wedding Reception');
           bloomHost.appendChild(span);
 
@@ -2527,7 +2547,7 @@
 
           cell.appendChild(bloomHost);
         } else {
-          span.className = 'inline-flex items-center justify-center w-8 h-8 text-[#1C1917] leading-none';
+          span.className = 'inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 text-[#1C1917] leading-none';
           cell.appendChild(span);
         }
 
